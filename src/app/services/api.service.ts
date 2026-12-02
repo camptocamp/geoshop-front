@@ -1,3 +1,4 @@
+import { publicRequest } from '@app/interceptors/publicRequest';
 import { IApiResponse } from '@app/models/IApi';
 import {IFeed} from "@app/models/IFeed";
 import { ICredentials, IIdentity } from '@app/models/IIdentity';
@@ -52,7 +53,7 @@ export class ApiService {
       url.searchParams.append('offset', offset.toString());
     }
 
-    return this.http.get<IApiResponse<IProduct>>(url.toString())
+    return this.http.get<IApiResponse<IProduct>>(url.toString(), publicRequest())
       .pipe(
         catchError(() => {
           return of(null);
@@ -63,7 +64,7 @@ export class ApiService {
   getProductUpdateFeeds() {
     this._getApiUrl();
     const url = new URL(`${this.apiUrl}/feeds`);
-    return this.http.get<IFeed[]>(url.toString())
+    return this.http.get<IFeed[]>(url.toString(), publicRequest())
       .pipe(
         catchError(() => {
           return of(null);
@@ -77,7 +78,7 @@ export class ApiService {
 
     const url = new URL(`${this.apiUrl}/product/${productid}/`);
 
-    return this.http.get<IProduct>(url.toString())
+    return this.http.get<IProduct>(url.toString(), publicRequest())
       .pipe(
         catchError(() => {
           return of(null);

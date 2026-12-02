@@ -26,6 +26,7 @@ const authReducer = createReducer(
   }),
   on(AuthActions.refreshTokenFailure, (state) => ({ ...state, loggedIn: false, loginFailed: true, user: null })),
   on(AuthActions.loginFailure, (state) => ({ ...state, loggedIn: false, loginFailed: true, user: null })),
+  on(AuthActions.sessionExpired, state => ({ ...state, loggedIn: false, user: null })),
   on(AuthActions.logout, state => ({ ...state, loggedIn: false, user: null }))
 );
 

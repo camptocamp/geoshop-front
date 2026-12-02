@@ -13,6 +13,7 @@ export const REFRESH_TOKEN_SUCCESS = '[Auth] Refresh token success';
 export const REFRESH_TOKEN_FAILURE = '[Auth] Refresh token failure';
 export const LOGIN_SUCCESS = '[Auth] Login success';
 export const LOGIN_FAILURE = '[Auth] Login failure';
+export const SESSION_EXPIRED = '[Auth] Session expired';
 export const LOGOUT = '[Auth] Logout';
 export const LOGOUT_SUCCESS = '[Auth] Logout success';
 
@@ -48,6 +49,9 @@ export const loginSuccess = createAction(
 export const loginFailure = createAction(
   LOGIN_FAILURE,
   props<IApiResponseError>());
+
+// The stored session can no longer be used: both tokens expired, or the refresh failed.
+export const sessionExpired = createAction(SESSION_EXPIRED);
 
 export const logout = createAction(LOGOUT);
 
