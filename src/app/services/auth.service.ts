@@ -33,8 +33,8 @@ export class AuthService {
   }
 
   public checkAuth() {
-    // The user in the store can come from the localStorage of an earlier visit.
-    // Make it usable, or remove it, before the checkOidcAuth() decides on a login.
+    // The user can come from the localStorage of an earlier visit.
+    // We need to check if the stored session is still valid before proceeding with the OIDC authentication.
     this.validateStoredSession().subscribe(() => this.checkOidcAuth());
   }
 
