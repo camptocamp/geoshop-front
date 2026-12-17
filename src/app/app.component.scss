@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 $banner-height: 56px;
 
 :host(.has-maintenance-banner) {
@@ -6,12 +8,15 @@ $banner-height: 56px;
 
 :host {
   --gs2-app-height: 100vh;
+  display: flex;
+  flex-direction: column;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
 
   main {
-    height: calc(var(--gs2-app-height) - var(--mat-toolbar-standard-height));
+    flex: 1;
+    min-height: 0;
     overflow: hidden;
   }
 
@@ -95,5 +100,44 @@ $banner-height: 56px;
 
   .first-logo {
     margin-right: 2rem;
+  }
+
+  // Narrower, the title runs into the address search on the welcome page.
+  @media (width < 1560px) {
+    .header-title {
+      display: none;
+    }
+  }
+
+  // The address search becomes a second toolbar row.
+  @media #{bp.$mobile} {
+    .mat-toolbar {
+      flex-wrap: wrap;
+      gap: 8px 0;
+      height: auto;
+      padding: 8px 16px;
+    }
+
+    .search-bar {
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    .header-subtitle,
+    .mat-divider {
+      display: none;
+    }
+
+    .mat-toolbar > img {
+      height: 28px;
+    }
+
+    .first-logo {
+      margin-right: 8px;
+    }
+
+    .mat-mdc-icon-button {
+      top: 0;
+    }
   }
 }

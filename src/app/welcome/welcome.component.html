@@ -1,8 +1,8 @@
-<as-split (dragEnd)="dragEnd($event)">
-  <as-split-area size="30" minSize="20" [visible]="isCatalogVisible">
+<as-split (dragEnd)="dragEnd($event)" [direction]="mobileQuery.matches ? 'vertical' : 'horizontal'">
+  <as-split-area [size]="mobileQuery.matches ? 50 : 30" minSize="20" [visible]="isCatalogVisible">
     <gs2-catalog></gs2-catalog>
   </as-split-area>
-  <as-split-area size="70">
+  <as-split-area [size]="mobileQuery.matches ? 50 : 70">
     <gs2-map [leftPositionForButtons]="leftPositionForButtons"></gs2-map>
   </as-split-area>
   <div *asSplitGutter class="custom-gutter">
