@@ -1,3 +1,5 @@
+@use '../../../breakpoints' as bp;
+
 :host {
   .mat-expansion-panel-header-title {
     align-items: center;
@@ -51,4 +53,10 @@
     flex-direction: row;
   }
 
+  // The order items need the full width on a small screen.
+  .mini-map {
+    @media #{bp.$mobile} {
+      display: none;
+    }
+  }
 }

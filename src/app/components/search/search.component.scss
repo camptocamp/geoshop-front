@@ -5,7 +5,7 @@
     position: absolute;
     top: 20px;
 
-    // 346px clears the logos, 559px the logos and the toolbar buttons.
+    // 346px clears the title, 559px the title and the toolbar buttons.
     left: max(30%, 346px);
     min-width: min(400px, calc(100% - 559px));
     padding: 0;
