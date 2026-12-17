@@ -94,7 +94,8 @@ export class AppComponent implements OnDestroy, OnInit {
             this.showSearch = false;
           } else {
             this.subTitle = '';
-            this.showSearch = true;
+            // The address search acts on the map, which only the welcome page shows.
+            this.showSearch = navEnd.urlAfterRedirects.split('?')[0] === '/welcome';
           }
         }
       });
