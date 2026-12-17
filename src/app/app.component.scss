@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 $banner-height: 56px;
 
 :host(.has-maintenance-banner) {
@@ -6,12 +8,15 @@ $banner-height: 56px;
 
 :host {
   --gs2-app-height: 100vh;
+  display: flex;
+  flex-direction: column;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
 
   main {
-    height: calc(var(--gs2-app-height) - var(--mat-toolbar-standard-height));
+    flex: 1;
+    min-height: 0;
     overflow: hidden;
   }
 
@@ -95,5 +100,52 @@ $banner-height: 56px;
 
   .first-logo {
     margin-right: 2rem;
+  }
+
+  // Narrower, the logos and the title do not both fit next to the address
+  // search. The title takes the place of the logos.
+  @media (width < 1560px) {
+    .mat-toolbar > img {
+      display: none;
+    }
+
+    .header-title {
+      order: -1;
+      padding: 0;
+      font-size: 40px;
+    }
+  }
+
+  // The address search becomes a second toolbar row.
+  @media #{bp.$mobile} {
+    .mat-toolbar {
+      flex-wrap: wrap;
+      gap: 8px 0;
+      height: auto;
+      padding: 8px 16px;
+    }
+
+    .search-bar {
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    .header-subtitle,
+    .mat-divider {
+      display: none;
+    }
+
+    // The title shrinks only when it reaches the four buttons. 200px is the
+    // width of the buttons, the toolbar padding and a gap. The title is 7.3
+    // times as wide as its font size.
+    .header-title {
+      height: 48px;
+      font-size: min(40px, calc((100vw - 200px) / 7.3));
+      line-height: 48px;
+    }
+
+    .mat-mdc-icon-button {
+      top: 0;
+    }
   }
 }

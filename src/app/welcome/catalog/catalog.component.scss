@@ -5,10 +5,8 @@
   height: 100%;
 
   .mat-mdc-form-field {
-    width: 100%;
-    margin: 10px 0;
-    align-self: flex-start;
-    margin-left: 16px;
+    margin: 10px 16px;
+    align-self: stretch;
   }
 
   .mat-mdc-text-field-wrapper {

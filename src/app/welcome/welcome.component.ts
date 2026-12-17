@@ -35,7 +35,8 @@ export class WelcomeComponent implements OnDestroy {
     private mapService: MapService,
     private store: Store<AppState>,
   ) {
-    this.mobileQuery = media.matchMedia('(max-width: 600px)');
+    // $mobile in breakpoints.scss
+    this.mobileQuery = media.matchMedia('(max-width: 900px)');
     this.mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this.mobileQueryListener);
     this.store.select(getUser).subscribe(user => this.user$.next(user));

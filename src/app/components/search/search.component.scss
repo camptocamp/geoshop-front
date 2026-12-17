@@ -1,14 +1,24 @@
+@use '../../breakpoints' as bp;
+
 :host {
   .geocoder-container {
     position: absolute;
     top: 20px;
-    left: 30%;
-    min-width: 400px;
+
+    // 346px clears the title, 559px the title and the toolbar buttons.
+    left: max(30%, 346px);
+    min-width: min(400px, calc(100% - 559px));
     padding: 0;
     border-color: #c4c4c4;
 
     .mat-mdc-form-field {
       width: 100%;
+    }
+
+    // In the toolbar's second row (app.component.scss).
+    @media #{bp.$mobile} {
+      position: static;
+      min-width: 0;
     }
   }
 }
